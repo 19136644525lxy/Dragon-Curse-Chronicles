@@ -1,6 +1,6 @@
 # Dragon Curse Chronicles
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/19136644525lxy/Dragon-Curse-Chronicles/blob/main/LICENSE.md)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://github.com/19136644525lxy/Dragon-Curse-Chronicles/blob/main/LICENSE.md)
 [![GitHub](https://img.shields.io/badge/GitHub-Source-blue)](https://github.com/19136644525lxy/Dragon-Curse-Chronicles)
 [![CurseForge](https://img.shields.io/badge/CurseForge-Download-orange)](https://www.curseforge.com/minecraft/mc-mods/dragon-curse-chronicles)
 [![Modrinth](https://img.shields.io/badge/Modrinth-Download-blue)](https://modrinth.com/mod/dragon-curse-chronicles)
@@ -201,4 +201,13 @@ Issues, feature requests, and pull requests are always welcome!
 
 ## License
 
-This project is released under the **MIT License** — see [LICENSE.md](https://github.com/19136644525lxy/Dragon-Curse-Chronicles/blob/main/LICENSE.md).
+This project's **source code** is released under the **Apache License 2.0** — see [LICENSE.md](https://github.com/19136644525lxy/Dragon-Curse-Chronicles/blob/main/LICENSE.md).
+
+### Asset Copyright
+
+- The twelve Chinese zodiac talisman item textures (`assets/dcc/textures/item/*_talisman_spell.png`), their glow overlay textures (`assets/dcc/textures/item/glow/*.png`), Uncle's dried puffer fish (`assets/dcc/textures/item/uncles_dried_puffer_fish.png`) and the Cube of Tang Shan (`assets/dcc/textures/item/cube_of_tang_shan.png`) are fan-made reproductions inspired by the animated series *Jackie Chan Adventures*. Copyright in these assets belongs to the original rights holders and they are **not** covered by the Apache License 2.0.
+- These assets are provided for non-commercial fan use only; this project has no affiliation with, and is not endorsed by, the rights holders.
+- Any other third-party assets in this repository are likewise excluded from the Apache License 2.0 and must not be used commercially.
+- If you are a rights holder and would like these assets removed, please [open an issue](https://github.com/19136644525lxy/Dragon-Curse-Chronicles/issues) and we will remove or replace them promptly.
+
+See [NOTICE](NOTICE) for the full statement.

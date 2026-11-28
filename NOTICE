@@ -1,0 +1,38 @@
+Dragon Curse Chronicles — 龙咒异闻录
+Copyright 2026-2076 Qituo Studio
+
+本项目的源代码以 Apache License 2.0 发布，完整文本见 LICENSE.md。
+This product includes software licensed under the Apache License, Version 2.0.
+See LICENSE.md for the full license text.
+
+
+第三方 / 同人素材说明（Third-party / fan-made assets）
+=====================================================
+
+以下素材为同人复刻（fan-made reproductions），形象出自动画
+《成龙历险记》（Jackie Chan Adventures）：
+
+  * assets/dcc/textures/item/*_talisman_spell.png（12 张生肖符咒物品贴图）
+  * assets/dcc/textures/item/glow/*.png（13 张符咒光效覆盖贴图）
+  * assets/dcc/textures/item/uncles_dried_puffer_fish.png（老爹的河豚干）
+  * assets/dcc/textures/item/cube_of_tang_shan.png（唐扇魔方）
+
+上述素材的著作权归原权利人所有，仅以非商业同人（non-commercial fan）
+方式随本模组提供，**不包含**在 Apache License 2.0 的授权范围内，
+也不代表本项目与原作权利人之间存在任何隶属、授权或认可关系。
+
+仓库中其他源自第三方作品的素材同样适用本说明。
+
+The copyright in the assets listed above belongs to the original rights
+holders of the series. They are provided for non-commercial fan use only,
+are NOT covered by the Apache License 2.0, and do not imply any affiliation
+with or endorsement by the rights holders. Any other third-party assets in
+this repository are likewise excluded from the Apache License 2.0.
+
+
+原权利人如不希望本模组使用相关素材，请通过以下地址联系我们，
+我们会在确认后尽快移除或替换：
+If you are a rights holder and would like any of these assets removed,
+please contact us at:
+
+  https://github.com/19136644525lxy/Dragon-Curse-Chronicles/issues

@@ -1,6 +1,6 @@
 # 龙咒异闻录 / Dragon Curse Chronicles
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/19136644525lxy/Dragon-Curse-Chronicles/blob/main/LICENSE.md)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://github.com/19136644525lxy/Dragon-Curse-Chronicles/blob/main/LICENSE.md)
 [![GitHub](https://img.shields.io/badge/GitHub-源码仓库-blue)](https://github.com/19136644525lxy/Dragon-Curse-Chronicles)
 [![CurseForge](https://img.shields.io/badge/CurseForge-下载页-orange)](https://www.curseforge.com/minecraft/mc-mods/dragon-curse-chronicles)
 [![Modrinth](https://img.shields.io/badge/Modrinth-下载页-blue)](https://modrinth.com/mod/dragon-curse-chronicles)
@@ -259,4 +259,13 @@ cd neoforge
 
 ## 许可证
 
-本项目采用 **MIT License**，详见 [LICENSE.md](https://github.com/19136644525lxy/Dragon-Curse-Chronicles/blob/main/LICENSE.md)。
+本项目**源代码**采用 **Apache License 2.0** 许可，详见 [LICENSE.md](https://github.com/19136644525lxy/Dragon-Curse-Chronicles/blob/main/LICENSE.md)。
+
+### 素材版权说明
+
+- 十二生肖符咒的物品贴图（`assets/dcc/textures/item/*_talisman_spell.png`）、对应的光效贴图（`assets/dcc/textures/item/glow/*.png`）、老爹的河豚干（`assets/dcc/textures/item/uncles_dried_puffer_fish.png`）与唐扇魔方（`assets/dcc/textures/item/cube_of_tang_shan.png`）均为同人复刻，形象出自动画《成龙历险记》（Jackie Chan Adventures）。其著作权归原权利人所有，**不包含**在本项目的 Apache License 2.0 许可范围内。
+- 上述素材仅随本模组以非商业同人方式提供；本项目与原作权利人之间不存在任何隶属、授权或认可关系。
+- 仓库中其他源自第三方作品的素材同样不在 Apache License 2.0 范围内，请勿将其用于商业用途。
+- 原权利人如不希望本模组使用相关素材，请通过 [Issues](https://github.com/19136644525lxy/Dragon-Curse-Chronicles/issues) 联系我们，我们会在确认后尽快移除或替换。
+
+完整声明见 [NOTICE](NOTICE)。
