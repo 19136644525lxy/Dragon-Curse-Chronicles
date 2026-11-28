@@ -104,7 +104,7 @@ public class RabbitTalisman extends TalismanBase {
         
         player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
             com.qituo.dcc.effects.TalismanEffects.CHICKEN_POWER.get(),
-            20 * 60 * 20,
+            net.minecraft.world.effect.MobEffectInstance.INFINITE_DURATION, // 鸡之力 II：组合激活期间真无限
             1,
             false,
             false,

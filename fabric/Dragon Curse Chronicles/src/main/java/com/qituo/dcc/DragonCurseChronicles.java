@@ -85,7 +85,8 @@ public class DragonCurseChronicles implements ModInitializer {
             ServerWorld overworld = server.getWorld(World.OVERWORLD);
             if (overworld != null) {
                 com.qituo.dcc.events.MeteorShowerEvent.onServerTick(overworld);
-                com.qituo.dcc.events.TalismanEffectsEvent.onServerTick(overworld);
+                // 鸡兔组合技效果刷新：遍历全服玩家（含下界/末地）
+                com.qituo.dcc.events.TalismanEffectsEvent.onServerTick(server);
             }
             // 始源之力盔甲效果（护盾/再生/光环等周期性效果）：遍历全服玩家，跨维度生效
             com.qituo.dcc.enchantments.OriginPowerArmorHandler.onServerTick(server);

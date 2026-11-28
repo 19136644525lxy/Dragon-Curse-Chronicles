@@ -3,7 +3,7 @@ package com.qituo.dcc.events;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
-import net.minecraft.server.world.ServerWorld;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.entity.player.PlayerAbilities;
 import com.qituo.dcc.talismans.RabbitTalisman;
 import com.qituo.dcc.effects.TalismanEffects;
@@ -11,59 +11,56 @@ import com.qituo.dcc.effects.TalismanEffects;
 public class TalismanEffectsEvent {
     
     private static final int REFRESH_INTERVAL = 200;
-    private static int tickCounter = 0;
     
     /**
      * 服务器 tick 回调（由 DragonCurseChronicles 通过 ServerTickEvents.END_SERVER_TICK 注册）
-     * 替代 Forge 的 TickEvent.PlayerTickEvent，在服务端遍历来实现玩家 tick 逻辑
+     * 遍历全服玩家（含下界/末地），每个玩家按自身 age 独立计时
      */
-    public static void onServerTick(ServerWorld world) {
-        tickCounter++;
-        
-        for (PlayerEntity player : world.getPlayers(p -> true)) {
-            if (RabbitTalisman.isChickenRabbitPowerActive(player)) {
-                if (tickCounter >= REFRESH_INTERVAL) {
-                    tickCounter = 0;
-                    
-                    if (!player.hasStatusEffect(TalismanEffects.CHICKEN_POWER)) {
-                        player.addStatusEffect(new StatusEffectInstance(
-                            TalismanEffects.CHICKEN_POWER,
-                            300,
-                            1,
-                            false,
-                            false,
-                            true
-                        ));
-                    }
-                    
-                    if (!player.hasStatusEffect(StatusEffects.SPEED)) {
-                        player.addStatusEffect(new StatusEffectInstance(
-                            StatusEffects.SPEED,
-                            300,
-                            1,
-                            false,
-                            false,
-                            false
-                        ));
-                    }
-                    
-                    if (!player.hasStatusEffect(StatusEffects.JUMP_BOOST)) {
-                        player.addStatusEffect(new StatusEffectInstance(
-                            StatusEffects.JUMP_BOOST,
-                            300,
-                            2,
-                            false,
-                            false,
-                            false
-                        ));
-                    }
-                    
-                    if (!player.getAbilities().allowFlying) {
-                        PlayerAbilities abilities = player.getAbilities();
-                        abilities.allowFlying = true;
-                        player.sendAbilitiesUpdate();
-                    }
-                }
+    public static void onServerTick(MinecraftServer server) {
+        for (PlayerEntity player : server.getPlayerManager().getPlayerList()) {
+            if (!RabbitTalisman.isChickenRabbitPowerActive(player)) {
+                continue;
+            }
+            
+            if (player.age % REFRESH_INTERVAL != 0) {
+                continue;
+            }
+            
+            // 鸡之力 II：真无限，仅在缺失时补回（死亡、牛奶清除后自动恢复）
+            if (!player.hasStatusEffect(TalismanEffects.CHICKEN_POWER)) {
+                player.addStatusEffect(new StatusEffectInstance(
+                    TalismanEffects.CHICKEN_POWER,
+                    -1,
+                    1,
+                    false,
+                    false,
+                    true
+                ));
+            }
+            
+            // 速度/跳跃：每 200 tick 无条件续 300 tick，避免旧逻辑每轮断档 100 tick
+            player.addStatusEffect(new StatusEffectInstance(
+                StatusEffects.SPEED,
+                300,
+                1,
+                false,
+                false,
+                false
+            ));
+            
+            player.addStatusEffect(new StatusEffectInstance(
+                StatusEffects.JUMP_BOOST,
+                300,
+                2,
+                false,
+                false,
+                false
+            ));
+            
+            if (!player.getAbilities().allowFlying) {
+                PlayerAbilities abilities = player.getAbilities();
+                abilities.allowFlying = true;
+                player.sendAbilitiesUpdate();
             }
         }
     }

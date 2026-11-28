@@ -13,7 +13,6 @@ import com.qituo.dcc.effects.TalismanEffects;
 public class TalismanEffectsEvent {
     
     private static final int REFRESH_INTERVAL = 200;
-    private static int tickCounter = 0;
     
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
@@ -23,49 +22,44 @@ public class TalismanEffectsEvent {
         
         Player player = event.player;
         
-        if (RabbitTalisman.isChickenRabbitPowerActive(player)) {
-            tickCounter++;
+        // 每个玩家独立按自身 tickCount 计时，避免多玩家共享计数器导致刷新错位
+        if (RabbitTalisman.isChickenRabbitPowerActive(player)
+                && player.tickCount % REFRESH_INTERVAL == 0) {
+            // 鸡之力 II：真无限，仅在缺失时补回（死亡、牛奶清除后自动恢复）
+            if (!player.hasEffect(TalismanEffects.CHICKEN_POWER.get())) {
+                player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                    TalismanEffects.CHICKEN_POWER.get(),
+                    net.minecraft.world.effect.MobEffectInstance.INFINITE_DURATION,
+                    1,
+                    false,
+                    false,
+                    true
+                ));
+            }
             
-            if (tickCounter >= REFRESH_INTERVAL) {
-                tickCounter = 0;
-                
-                if (!player.hasEffect(TalismanEffects.CHICKEN_POWER.get())) {
-                    player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
-                        TalismanEffects.CHICKEN_POWER.get(),
-                        300,
-                        1,
-                        false,
-                        false,
-                        true
-                    ));
-                }
-                
-                if (!player.hasEffect(MobEffects.MOVEMENT_SPEED)) {
-                    player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
-                        MobEffects.MOVEMENT_SPEED,
-                        300,
-                        1,
-                        false,
-                        false,
-                        false
-                    ));
-                }
-                
-                if (!player.hasEffect(MobEffects.JUMP)) {
-                    player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
-                        MobEffects.JUMP,
-                        300,
-                        2,
-                        false,
-                        false,
-                        false
-                    ));
-                }
-                
-                if (!player.getAbilities().mayfly) {
-                    player.getAbilities().mayfly = true;
-                    player.onUpdateAbilities();
-                }
+            // 速度/跳跃：每 200 tick 无条件续 300 tick。
+            // 旧逻辑"仅缺失时补 300 tick + 200 tick 检查一次"会让效果每轮断档 100 tick。
+            player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                MobEffects.MOVEMENT_SPEED,
+                300,
+                1,
+                false,
+                false,
+                false
+            ));
+            
+            player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                MobEffects.JUMP,
+                300,
+                2,
+                false,
+                false,
+                false
+            ));
+            
+            if (!player.getAbilities().mayfly) {
+                player.getAbilities().mayfly = true;
+                player.onUpdateAbilities();
             }
         }
     }
@@ -81,7 +75,7 @@ public class TalismanEffectsEvent {
             
             player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
                 TalismanEffects.CHICKEN_POWER.get(),
-                20 * 60 * 20,
+                net.minecraft.world.effect.MobEffectInstance.INFINITE_DURATION,
                 1,
                 false,
                 false,
@@ -90,7 +84,7 @@ public class TalismanEffectsEvent {
             
             player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
                 MobEffects.MOVEMENT_SPEED,
-                20 * 60 * 20,
+                300,
                 1,
                 false,
                 false,
@@ -99,7 +93,7 @@ public class TalismanEffectsEvent {
             
             player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
                 MobEffects.JUMP,
-                20 * 60 * 20,
+                300,
                 2,
                 false,
                 false,

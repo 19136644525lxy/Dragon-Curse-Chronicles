@@ -111,7 +111,7 @@ public class RabbitTalisman extends TalismanBase {
 
         player.addStatusEffect(new StatusEffectInstance(
             TalismanEffects.CHICKEN_POWER,
-            20 * 60 * 20,
+            -1, // 鸡之力 II：组合激活期间真无限（-1 为原版约定的无限时长）
             1,
             false,
             false,
